@@ -1,4 +1,5 @@
 package repos;
+import Observer.Subject;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -7,7 +8,7 @@ import java.util.Map;
 import logging.AuditLogger;
 import model.StudentAccount;
 
-public class AccountRepository {
+public class AccountRepository extends Subject {
     //Singelton 
     private static AccountRepository repository; // انشاء نسخة واحدة من المستودع
 
@@ -54,7 +55,7 @@ public class AccountRepository {
         accounts.put(account.getId(), account);
         System.out.println("Student added successfully!");
         logger.log("ADD success: " + account.getId()); // تسجيل عملية نجاح الاضافة
-
+        notify("ACCOUNT_CREATED",account); // اشعار المراقبين بانشاء الحساب
     }
 
     // الحصول على قائمة الحسابات المسجلة
@@ -73,6 +74,8 @@ public class AccountRepository {
         accounts.put(updatedAccount.getId(), updatedAccount);
         System.out.println("Update successfull");
         logger.log("UPDATE success: " + updatedAccount.getId()); // تسجيل عملية نجاح التحديث
+        notify("ACCOUNT_UPDATED",updatedAccount); // اشعار المراقبين بتعديل الحساب
+
     }
 
     public void deleteAccount(StudentAccount account) { // حذف حساب طالب
