@@ -3,7 +3,7 @@ package Adapter;
 import java.util.List;
 import model.StudentAccount;
 
-//Target interface
+//Target interface واجهة النظام الحالية
 public interface StudentImporter {
-    List<StudentAccount> importStudents();
+    List<StudentAccount> importStudents(); تصدير حسابات الطلبة
 }
