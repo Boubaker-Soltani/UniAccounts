@@ -1,5 +1,4 @@
-package model.composite;
-
+package model.composite;//أن هذا الملف موجود داخل مجلد composite الذي يوجد داخل model
 import model.StudentAccount;
 import java.util.ArrayList;
 import java.util.List;
