@@ -2,7 +2,7 @@ package model;
 import java.util.ArrayList;      //هنا استخدمت interface ArrayList 
 import java.util.List;     //interface List
 // Pattern: Builder & Prototype
-public class StudentAccount implements Cloneable {
+public class StudentAccount implements Cloneable, UniversityComponent {
 //final-->هنا استخدمت ا لمعلومات نحبوا نحددوها عند إنشاء الحساب، وما نحبوش تتبدل بعد ذلك
     private final String id;
     private final String fullName;
@@ -29,6 +29,17 @@ public class StudentAccount implements Cloneable {
         this.major = builder.major;
         this.scholarship = builder.scholarship;
         this.courses = new ArrayList<>(builder.courses);//أنشأنا نسخة مستقلة من قائمة المقررات لتجنب مشاركة نفس القائمة في الذاكرة، وهذا يسمى Defensive Copy.
+    }
+    // Composite Pattern: Leaf نمط المركب
+    //UniversityComponent هنا الطالب عبارة عن عنصر مفرد يطبق دوال واجهة 
+    @Override
+    public String getName() {
+        return this.fullName;
+    }
+    
+    @Override
+    public int getAccountCount() {
+        return 1;
     }
       //Prototype Pattern
     @Override
