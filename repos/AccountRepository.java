@@ -1,8 +1,8 @@
 package repos;
 import Observer.Subject;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import logging.AuditLogger;
@@ -59,7 +59,7 @@ public class AccountRepository extends Subject {
     }
 
     // الحصول على قائمة الحسابات المسجلة
-    public Collection<StudentAccount> getAllAccounts() {
+    public List<StudentAccount> getAllAccounts() {
     return new ArrayList<>(accounts.values());
 }
 
