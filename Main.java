@@ -69,7 +69,7 @@ public class Main {
         facade.exportAccountsData(new JsonExport());
 
         // ------------------------------------------------------------
-        // TODO 4: show the audit logs (Singleton: AuditLogger)
+        // TODO 5: show the audit logs (Singleton: AuditLogger)
         // ------------------------------------------------------------
         System.out.println("TODO 8 : Audit logs");
 
